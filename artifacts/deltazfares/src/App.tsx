@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import Home from "@/pages/Home";
 import Destinations from "@/pages/Destinations";
 import Packages from "@/pages/Packages";
@@ -14,17 +15,20 @@ const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <Navbar />
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/destinations" component={Destinations} />
-        <Route path="/packages" component={Packages} />
-        <Route path="/about" component={About} />
-        <Route path="/contact" component={Contact} />
-        <Route component={NotFound} />
-      </Switch>
-    </>
+      <div className="flex-1">
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/destinations" component={Destinations} />
+          <Route path="/packages" component={Packages} />
+          <Route path="/about" component={About} />
+          <Route path="/contact" component={Contact} />
+          <Route component={NotFound} />
+        </Switch>
+      </div>
+      <Footer />
+    </div>
   );
 }
 

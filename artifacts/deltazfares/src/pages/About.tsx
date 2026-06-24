@@ -92,26 +92,6 @@ const whyChooseUs = [
   },
 ];
 
-const teamMembers = [
-  {
-    name: "Sarah Mitchell",
-    role: "Founder & CEO",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop",
-    bio: "With 15 years of travel industry experience, Sarah founded Deltazfares to make premium North American travel accessible to everyone.",
-  },
-  {
-    name: "James Chen",
-    role: "Head of Operations",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop",
-    bio: "James ensures every trip runs like clockwork, coordinating with our network of partners across the USA and Canada.",
-  },
-  {
-    name: "Maria Rodriguez",
-    role: "Lead Travel Consultant",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&auto=format&fit=crop",
-    bio: "Maria has visited all 47 destinations in our catalog and brings firsthand expertise to every itinerary she designs.",
-  },
-];
 
 export default function About() {
   const [heroVisible, setHeroVisible] = useState(false);
@@ -195,26 +175,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Team */}
-        <div>
-          <FadeUp>
-            <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Meet our team</h2>
-          </FadeUp>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {teamMembers.map((member, i) => (
-              <FadeUp key={member.name} delay={i * 120}>
-                <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-                  <img src={member.image} alt={member.name} className="w-full h-48 object-cover object-top" />
-                  <div className="p-5">
-                    <h3 className="font-semibold text-gray-900">{member.name}</h3>
-                    <p className="text-sm text-sky-500 mb-3">{member.role}</p>
-                    <p className="text-sm text-gray-500">{member.bio}</p>
-                  </div>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );

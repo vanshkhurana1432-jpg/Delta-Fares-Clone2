@@ -229,25 +229,6 @@ export default function Home() {
         </section>
       </FadeUp>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-10 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 bg-sky-500 rounded-lg flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="w-4 h-4">
-                <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
-              </svg>
-            </div>
-            <span className="text-white font-semibold">Deltazfares</span>
-          </div>
-          <p className="text-sm">© 2024 Deltazfares. All rights reserved.</p>
-          <div className="flex gap-4 text-sm">
-            <Link href="/destinations" className="hover:text-white transition-colors">Destinations</Link>
-            <Link href="/packages" className="hover:text-white transition-colors">Packages</Link>
-            <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
