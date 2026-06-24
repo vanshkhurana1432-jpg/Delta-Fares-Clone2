@@ -1,4 +1,5 @@
 import { useLocation, Link } from "wouter";
+import { Plane } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -12,20 +13,15 @@ export default function Navbar() {
   const [location] = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 h-14 flex items-center px-6">
-      <div className="flex items-center gap-2 flex-shrink-0">
-        <div className="w-8 h-8 bg-sky-500 rounded-lg flex items-center justify-center">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="white"
-            className="w-5 h-5"
-          >
-            <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
-          </svg>
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 h-16 flex items-center px-6">
+      <Link href="/" className="flex items-center gap-2 flex-shrink-0 font-bold text-xl">
+        <div className="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center text-white flex-shrink-0">
+          <Plane className="w-5 h-5" />
         </div>
-        <span className="font-semibold text-gray-900 text-base">Deltazfares</span>
-      </div>
+        <span className="bg-gradient-to-r from-sky-500 to-sky-400 bg-clip-text text-transparent">
+          Deltazfares
+        </span>
+      </Link>
 
       <div className="flex items-center gap-1 mx-auto">
         {navLinks.map((link) => {
@@ -34,10 +30,10 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${
+              className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                 isActive
-                  ? "text-gray-900 border border-gray-200 bg-white"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                  ? "text-sky-500 bg-sky-500/10"
+                  : "text-gray-600 hover:text-sky-500 hover:bg-gray-50"
               }`}
             >
               {link.label}
