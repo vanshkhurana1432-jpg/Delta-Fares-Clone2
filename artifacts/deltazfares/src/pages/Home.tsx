@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
@@ -19,63 +19,57 @@ function FadeUp({ children, delay = 0, className = "" }: { children: React.React
   );
 }
 
-const features = [
+const featuredPackages = [
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-        <path fillRule="evenodd" d="M8.161 2.58a1.875 1.875 0 011.678 0l4.993 2.498c.106.052.23.052.336 0l3.869-1.935A1.875 1.875 0 0121.75 4.82v12.485c0 .71-.401 1.36-1.037 1.677l-4.875 2.437a1.875 1.875 0 01-1.676 0l-4.994-2.497a.375.375 0 00-.336 0l-3.868 1.935A1.875 1.875 0 012.25 19.18V6.695c0-.71.401-1.36 1.036-1.677l4.875-2.437zM9 6a.75.75 0 01.75.75V15a.75.75 0 01-1.5 0V6.75A.75.75 0 019 6zm6.75 3a.75.75 0 00-1.5 0v8.25a.75.75 0 001.5 0V9z" clipRule="evenodd" />
-      </svg>
-    ),
-    title: "Expert-Curated Routes",
-    description: "Every itinerary is crafted by seasoned travel experts who know North America inside and out.",
+    name: "Grand Canyon Explorer",
+    location: "Arizona, USA",
+    days: 5,
+    price: 1247,
+    image: "https://images.unsplash.com/photo-1690851812350-1ee6a3fc346c?w=800&auto=format&fit=crop",
+    highlights: ["South Rim tours", "Helicopter ride", "Hiking trails"],
   },
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-        <path fillRule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clipRule="evenodd" />
-      </svg>
-    ),
-    title: "Safe & Secure Travel",
-    description: "Your safety is our priority. We ensure all experiences meet the highest safety standards.",
+    name: "Niagara Falls Experience",
+    location: "Ontario, Canada",
+    days: 3,
+    price: 847,
+    image: "https://images.unsplash.com/photo-1610225059763-d779a7aa544d?w=800&auto=format&fit=crop",
+    highlights: ["Boat tour", "Cave exploration", "Wine tasting"],
   },
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-        <path d="M4.5 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM14.25 8.625a3.375 3.375 0 116.75 0 3.375 3.375 0 01-6.75 0zM1.5 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM17.25 19.128l-.001.144a2.25 2.25 0 01-.233.96 10.088 10.088 0 005.06-1.01.75.75 0 00.42-.643 4.875 4.875 0 00-6.957-4.611 8.586 8.586 0 011.71 5.157v.003z" />
-      </svg>
-    ),
-    title: "Personalized Experience",
-    description: "Every trip is tailored to your preferences, budget, and travel style.",
-  },
-  {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-        <path fillRule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 6a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V6z" clipRule="evenodd" />
-      </svg>
-    ),
-    title: "24/7 Support",
-    description: "Our travel experts are available around the clock to assist you before, during, and after your trip.",
+    name: "New York City Lights",
+    location: "New York, USA",
+    days: 4,
+    price: 1089,
+    image: "https://images.unsplash.com/photo-1672831199889-8ac0f7a07f63?w=800&auto=format&fit=crop",
+    highlights: ["Broadway show", "Museum tours", "Central Park"],
   },
 ];
 
-const popularDestinations = [
+const testimonials = [
   {
-    name: "New York",
-    country: "USA",
-    image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&auto=format&fit=crop",
-    description: "The city that never sleeps",
+    text: "Deltazfares made our family trip to Niagara Falls unforgettable. The itinerary was perfectly planned, and every detail was taken care of. Highly recommend their services!",
+    initials: "MC",
+    name: "Maya Chen",
+    location: "San Francisco, CA",
   },
   {
-    name: "Banff",
-    country: "Canada",
-    image: "https://images.unsplash.com/photo-1609541580434-74f0b09d3d9c?w=800&auto=format&fit=crop",
-    description: "Rocky Mountain paradise",
+    text: "Exceptional service from start to finish. The Grand Canyon package exceeded all expectations. The guides were knowledgeable and the accommodations were top-notch.",
+    initials: "RP",
+    name: "Raj Patel",
+    location: "Austin, TX",
   },
   {
-    name: "Las Vegas",
-    country: "USA",
-    image: "https://images.unsplash.com/photo-1605833556294-ea5c7a74f57d?w=800&auto=format&fit=crop",
-    description: "Entertainment capital of the world",
+    text: "Best travel agency we have worked with. They customized our Vancouver trip to match our interests perfectly. Will definitely book with them again for our next adventure.",
+    initials: "LT",
+    name: "Lucia Torres",
+    location: "Miami, FL",
+  },
+  {
+    text: "Professional, responsive, and genuinely care about creating memorable experiences. Our New York trip was seamless thanks to their attention to detail.",
+    initials: "KA",
+    name: "Kwame Asante",
+    location: "Chicago, IL",
   },
 ];
 
@@ -94,7 +88,7 @@ export default function Home() {
         className="relative h-screen flex items-center justify-center"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&auto=format&fit=crop')",
+            "url('https://images.unsplash.com/photo-1624864005286-87dd57af16f3?w=1600&auto=format&fit=crop')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -148,63 +142,85 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
+      {/* Featured Packages */}
       <section className="bg-stone-50 py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <FadeUp className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Why travel with Deltazfares</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Featured travel packages</h2>
             <p className="text-gray-500 max-w-xl mx-auto">
-              We combine local expertise with personalized service to give you the trip of a lifetime
+              Handpicked experiences designed to create lasting memories
             </p>
           </FadeUp>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((f, i) => (
-              <FadeUp key={f.title} delay={i * 100}>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-500 mx-auto mb-4">
-                    {f.icon}
-                  </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{f.title}</h3>
-                  <p className="text-sm text-gray-500">{f.description}</p>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Popular Destinations */}
-      <section className="bg-white py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <FadeUp className="flex items-center justify-between mb-10">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">Popular destinations</h2>
-              <p className="text-gray-500">Top-rated spots across North America</p>
-            </div>
-            <Link href="/destinations" className="text-sky-500 hover:text-sky-600 text-sm font-medium">
-              View all →
-            </Link>
-          </FadeUp>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {popularDestinations.map((dest, i) => (
-              <FadeUp key={dest.name} delay={i * 120}>
-                <div className="group rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="relative h-52 overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {featuredPackages.map((pkg, i) => (
+              <FadeUp key={pkg.name} delay={i * 120}>
+                <div className="group bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="relative h-48 overflow-hidden">
                     <img
-                      src={dest.image}
-                      alt={dest.name}
+                      src={pkg.image}
+                      alt={pkg.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 right-3 bg-white/90 text-gray-700 text-xs font-medium px-2 py-1 rounded-full">
-                      {dest.country}
-                    </span>
                   </div>
-                  <div className="p-4">
-                    <h3 className="font-semibold text-gray-900">{dest.name}</h3>
-                    <p className="text-sm text-gray-500 mt-1">{dest.description}</p>
-                    <Link href="/destinations" className="mt-3 inline-block text-sm text-sky-500 hover:text-sky-600 font-medium">
-                      Learn More
-                    </Link>
+                  <div className="p-5">
+                    <h3 className="font-bold text-gray-900 mb-1">{pkg.name}</h3>
+                    <p className="text-sm text-gray-500 mb-3">{pkg.location}</p>
+                    <p className="text-xs text-gray-400 mb-2">{pkg.days} days</p>
+                    <ul className="space-y-1 mb-4">
+                      {pkg.highlights.map((h) => (
+                        <li key={h} className="flex items-center gap-2 text-sm text-gray-600">
+                          <span className="text-sky-400">•</span>
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xl font-bold text-gray-900">${pkg.price.toLocaleString()}</span>
+                      <Link
+                        href="/packages"
+                        className="text-sm text-sky-500 hover:text-sky-600 font-medium"
+                      >
+                        View Details
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </FadeUp>
+            ))}
+          </div>
+          <FadeUp className="text-center">
+            <Link
+              href="/packages"
+              className="inline-block border border-sky-500 text-sky-500 hover:bg-sky-500 hover:text-white font-medium px-8 py-2.5 rounded-lg transition-colors"
+            >
+              View All Packages
+            </Link>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-white py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <FadeUp className="text-center mb-14">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">What our travelers say</h2>
+            <p className="text-gray-500 max-w-xl mx-auto">
+              Real experiences from real travelers who trusted us with their adventures
+            </p>
+          </FadeUp>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {testimonials.map((t, i) => (
+              <FadeUp key={t.name} delay={i * 100}>
+                <div className="bg-stone-50 rounded-xl border border-gray-100 p-6">
+                  <p className="text-gray-600 text-sm leading-relaxed mb-5">"{t.text}"</p>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-sky-500 flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
+                      {t.initials}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900 text-sm">{t.name}</p>
+                      <p className="text-xs text-gray-500">{t.location}</p>
+                    </div>
                   </div>
                 </div>
               </FadeUp>
@@ -213,22 +229,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Banner */}
+      {/* CTA */}
       <FadeUp>
         <section className="bg-sky-500 py-16 px-6 text-center text-white">
-          <h2 className="text-3xl font-bold mb-4">Ready to plan your trip?</h2>
+          <h2 className="text-3xl font-bold mb-4">Ready to start your journey?</h2>
           <p className="text-white/90 mb-8 max-w-md mx-auto">
-            Get in touch with our travel experts today and start building your perfect itinerary.
+            Let us help you plan the perfect trip to your dream destination
           </p>
           <Link
             href="/contact"
             className="inline-block bg-white text-sky-600 font-semibold px-8 py-3 rounded-lg hover:bg-sky-50 transition-colors"
           >
-            Contact Us
+            Get in Touch
           </Link>
         </section>
       </FadeUp>
-
     </div>
   );
 }
