@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { MapPin, Clock } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
@@ -21,26 +22,29 @@ function FadeUp({ children, delay = 0, className = "" }: { children: React.React
 
 const featuredPackages = [
   {
+    id: 1,
     name: "Grand Canyon Explorer",
-    location: "Arizona, USA",
-    days: 5,
-    price: 1247,
+    destination: "Arizona, USA",
+    duration: "5 days",
+    price: "$1,247",
     image: "https://images.unsplash.com/photo-1690851812350-1ee6a3fc346c?w=800&auto=format&fit=crop",
     highlights: ["South Rim tours", "Helicopter ride", "Hiking trails"],
   },
   {
+    id: 2,
     name: "Niagara Falls Experience",
-    location: "Ontario, Canada",
-    days: 3,
-    price: 847,
+    destination: "Ontario, Canada",
+    duration: "3 days",
+    price: "$847",
     image: "https://images.unsplash.com/photo-1610225059763-d779a7aa544d?w=800&auto=format&fit=crop",
     highlights: ["Boat tour", "Cave exploration", "Wine tasting"],
   },
   {
+    id: 3,
     name: "New York City Lights",
-    location: "New York, USA",
-    days: 4,
-    price: 1089,
+    destination: "New York, USA",
+    duration: "4 days",
+    price: "$1,089",
     image: "https://images.unsplash.com/photo-1672831199889-8ac0f7a07f63?w=800&auto=format&fit=crop",
     highlights: ["Broadway show", "Museum tours", "Central Park"],
   },
@@ -145,40 +149,51 @@ export default function Home() {
       {/* Featured Packages */}
       <section className="bg-stone-50 py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <FadeUp className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Featured travel packages</h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
+          <FadeUp className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Featured travel packages</h2>
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
               Handpicked experiences designed to create lasting memories
             </p>
           </FadeUp>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {featuredPackages.map((pkg, i) => (
-              <FadeUp key={pkg.name} delay={i * 120}>
-                <div className="group bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="relative h-48 overflow-hidden">
+
+          {/* Top 2 cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            {featuredPackages.slice(0, 2).map((pkg, i) => (
+              <FadeUp key={pkg.id} delay={i * 100}>
+                <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+                  <div className="aspect-[16/10] overflow-hidden">
                     <img
                       src={pkg.image}
                       alt={pkg.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-bold text-gray-900 mb-1">{pkg.name}</h3>
-                    <p className="text-sm text-gray-500 mb-3">{pkg.location}</p>
-                    <p className="text-xs text-gray-400 mb-2">{pkg.days} days</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                    <h3 className="text-2xl font-bold mb-2">{pkg.name}</h3>
+                    <div className="flex items-center gap-4 mb-3 text-sm">
+                      <div className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        <span>{pkg.destination}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Clock className="w-4 h-4" />
+                        <span>{pkg.duration}</span>
+                      </div>
+                    </div>
                     <ul className="space-y-1 mb-4">
                       {pkg.highlights.map((h) => (
-                        <li key={h} className="flex items-center gap-2 text-sm text-gray-600">
+                        <li key={h} className="text-sm text-slate-200 flex items-center gap-2">
                           <span className="text-sky-400">•</span>
                           {h}
                         </li>
                       ))}
                     </ul>
                     <div className="flex items-center justify-between">
-                      <span className="text-xl font-bold text-gray-900">${pkg.price.toLocaleString()}</span>
+                      <span className="text-2xl font-bold">{pkg.price}</span>
                       <Link
                         href="/packages"
-                        className="text-sm text-sky-500 hover:text-sky-600 font-medium"
+                        className="bg-white/20 hover:bg-white/30 border border-white/40 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
                       >
                         View Details
                       </Link>
@@ -188,7 +203,54 @@ export default function Home() {
               </FadeUp>
             ))}
           </div>
-          <FadeUp className="text-center">
+
+          {/* Bottom wide card */}
+          <FadeUp delay={200}>
+            <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+              <div className="aspect-[21/9] overflow-hidden">
+                <img
+                  src={featuredPackages[2].image}
+                  alt={featuredPackages[2].name}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent" />
+              <div className="absolute inset-0 flex items-center">
+                <div className="p-8 text-white max-w-2xl">
+                  <h3 className="text-3xl font-bold mb-3">{featuredPackages[2].name}</h3>
+                  <div className="flex items-center gap-4 mb-4 text-sm">
+                    <div className="flex items-center gap-1">
+                      <MapPin className="w-4 h-4" />
+                      <span>{featuredPackages[2].destination}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Clock className="w-4 h-4" />
+                      <span>{featuredPackages[2].duration}</span>
+                    </div>
+                  </div>
+                  <ul className="space-y-2 mb-6">
+                    {featuredPackages[2].highlights.map((h) => (
+                      <li key={h} className="text-base text-slate-200 flex items-center gap-2">
+                        <span className="text-sky-400">•</span>
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex items-center gap-4">
+                    <span className="text-3xl font-bold">{featuredPackages[2].price}</span>
+                    <Link
+                      href="/packages"
+                      className="bg-white/20 hover:bg-white/30 border border-white/40 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+                    >
+                      View Details
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </FadeUp>
+
+          <FadeUp className="text-center mt-10">
             <Link
               href="/packages"
               className="inline-block border border-sky-500 text-sky-500 hover:bg-sky-500 hover:text-white font-medium px-8 py-2.5 rounded-lg transition-colors"
