@@ -68,7 +68,7 @@ export default function Home() {
         className="relative h-screen flex items-center justify-center"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&auto=format&fit=crop')",
+            "url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&auto=format&fit=crop')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
