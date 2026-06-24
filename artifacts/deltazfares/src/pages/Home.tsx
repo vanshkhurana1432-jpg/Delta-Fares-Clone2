@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, Quote, Star } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
@@ -52,28 +52,32 @@ const featuredPackages = [
 
 const testimonials = [
   {
-    text: "Deltazfares made our family trip to Niagara Falls unforgettable. The itinerary was perfectly planned, and every detail was taken care of. Highly recommend their services!",
-    initials: "MC",
+    id: 1,
     name: "Maya Chen",
     location: "San Francisco, CA",
+    rating: 5,
+    text: "Deltazfares made our family trip to Niagara Falls unforgettable. The itinerary was perfectly planned, and every detail was taken care of. Highly recommend their services!",
   },
   {
-    text: "Exceptional service from start to finish. The Grand Canyon package exceeded all expectations. The guides were knowledgeable and the accommodations were top-notch.",
-    initials: "RP",
+    id: 2,
     name: "Raj Patel",
     location: "Austin, TX",
+    rating: 5,
+    text: "Exceptional service from start to finish. The Grand Canyon package exceeded all expectations. The guides were knowledgeable and the accommodations were top-notch.",
   },
   {
-    text: "Best travel agency we have worked with. They customized our Vancouver trip to match our interests perfectly. Will definitely book with them again for our next adventure.",
-    initials: "LT",
+    id: 3,
     name: "Lucia Torres",
     location: "Miami, FL",
+    rating: 5,
+    text: "Best travel agency we have worked with. They customized our Vancouver trip to match our interests perfectly. Will definitely book with them again for our next adventure.",
   },
   {
-    text: "Professional, responsive, and genuinely care about creating memorable experiences. Our New York trip was seamless thanks to their attention to detail.",
-    initials: "KA",
+    id: 4,
     name: "Kwame Asante",
     location: "Chicago, IL",
+    rating: 5,
+    text: "Professional, responsive, and genuinely care about creating memorable experiences. Our New York trip was seamless thanks to their attention to detail.",
   },
 ];
 
@@ -264,28 +268,34 @@ export default function Home() {
       {/* Testimonials */}
       <section className="bg-white py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <FadeUp className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">What our travelers say</h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
+          <FadeUp className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What our travelers say</h2>
+            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
               Real experiences from real travelers who trusted us with their adventures
             </p>
           </FadeUp>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
             {testimonials.map((t, i) => (
-              <FadeUp key={t.name} delay={i * 100}>
-                <div className="bg-stone-50 rounded-xl border border-gray-100 p-6">
-                  <p className="text-gray-600 text-sm leading-relaxed mb-5">"{t.text}"</p>
+              <div key={t.name} className="break-inside-avoid mb-6">
+                <div className="bg-gray-100 rounded-xl p-6 relative">
+                  <Quote className="w-8 h-8 text-sky-500/20 absolute top-4 right-4" />
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(t.rating)].map((_, j) => (
+                      <Star key={j} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <p className="text-sm leading-relaxed mb-4">{t.text}</p>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-sky-500 flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
-                      {t.initials}
+                    <div className="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center font-semibold text-sky-500 flex-shrink-0">
+                      {t.name.split(" ").map((n: string) => n[0]).join("")}
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900 text-sm">{t.name}</p>
+                      <p className="font-semibold text-sm">{t.name}</p>
                       <p className="text-xs text-gray-500">{t.location}</p>
                     </div>
                   </div>
                 </div>
-              </FadeUp>
+              </div>
             ))}
           </div>
         </div>
