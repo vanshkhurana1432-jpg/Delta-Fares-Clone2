@@ -1,4 +1,23 @@
+import { useEffect, useState, useRef } from "react";
 import { Link } from "wouter";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+
+function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const { ref, visible } = useScrollAnimation();
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(32px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 const features = [
   {
@@ -61,6 +80,13 @@ const popularDestinations = [
 ];
 
 export default function Home() {
+  const [heroVisible, setHeroVisible] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setHeroVisible(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="pt-14">
       {/* Hero Section */}
@@ -75,13 +101,34 @@ export default function Home() {
       >
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          <h1
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(40px)",
+              transition: "opacity 0.8s ease 0.1s, transform 0.8s ease 0.1s",
+            }}
+            className="text-4xl md:text-6xl font-bold mb-6 leading-tight"
+          >
             Discover your next adventure across North America
           </h1>
-          <p className="text-lg md:text-xl text-white/90 mb-10 max-w-xl mx-auto">
+          <p
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(30px)",
+              transition: "opacity 0.8s ease 0.35s, transform 0.8s ease 0.35s",
+            }}
+            className="text-lg md:text-xl text-white/90 mb-10 max-w-xl mx-auto"
+          >
             Expert-curated travel experiences to the most breathtaking destinations in the USA and Canada
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.8s ease 0.55s, transform 0.8s ease 0.55s",
+            }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
             <Link
               href="/destinations"
               className="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-600 text-white font-medium px-6 py-3 rounded-lg transition-colors"
@@ -104,21 +151,23 @@ export default function Home() {
       {/* Features Section */}
       <section className="bg-stone-50 py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
+          <FadeUp className="text-center mb-14">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Why travel with Deltazfares</h2>
             <p className="text-gray-500 max-w-xl mx-auto">
               We combine local expertise with personalized service to give you the trip of a lifetime
             </p>
-          </div>
+          </FadeUp>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((f) => (
-              <div key={f.title} className="text-center">
-                <div className="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-500 mx-auto mb-4">
-                  {f.icon}
+            {features.map((f, i) => (
+              <FadeUp key={f.title} delay={i * 100}>
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-500 mx-auto mb-4">
+                    {f.icon}
+                  </div>
+                  <h3 className="font-semibold text-gray-900 mb-2">{f.title}</h3>
+                  <p className="text-sm text-gray-500">{f.description}</p>
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">{f.title}</h3>
-                <p className="text-sm text-gray-500">{f.description}</p>
-              </div>
+              </FadeUp>
             ))}
           </div>
         </div>
@@ -127,7 +176,7 @@ export default function Home() {
       {/* Popular Destinations */}
       <section className="bg-white py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between mb-10">
+          <FadeUp className="flex items-center justify-between mb-10">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-2">Popular destinations</h2>
               <p className="text-gray-500">Top-rated spots across North America</p>
@@ -135,46 +184,50 @@ export default function Home() {
             <Link href="/destinations" className="text-sky-500 hover:text-sky-600 text-sm font-medium">
               View all →
             </Link>
-          </div>
+          </FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {popularDestinations.map((dest) => (
-              <div key={dest.name} className="group rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-                <div className="relative h-52 overflow-hidden">
-                  <img
-                    src={dest.image}
-                    alt={dest.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <span className="absolute top-3 right-3 bg-white/90 text-gray-700 text-xs font-medium px-2 py-1 rounded-full">
-                    {dest.country}
-                  </span>
+            {popularDestinations.map((dest, i) => (
+              <FadeUp key={dest.name} delay={i * 120}>
+                <div className="group rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="relative h-52 overflow-hidden">
+                    <img
+                      src={dest.image}
+                      alt={dest.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 right-3 bg-white/90 text-gray-700 text-xs font-medium px-2 py-1 rounded-full">
+                      {dest.country}
+                    </span>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-semibold text-gray-900">{dest.name}</h3>
+                    <p className="text-sm text-gray-500 mt-1">{dest.description}</p>
+                    <Link href="/destinations" className="mt-3 inline-block text-sm text-sky-500 hover:text-sky-600 font-medium">
+                      Learn More
+                    </Link>
+                  </div>
                 </div>
-                <div className="p-4">
-                  <h3 className="font-semibold text-gray-900">{dest.name}</h3>
-                  <p className="text-sm text-gray-500 mt-1">{dest.description}</p>
-                  <Link href="/destinations" className="mt-3 inline-block text-sm text-sky-500 hover:text-sky-600 font-medium">
-                    Learn More
-                  </Link>
-                </div>
-              </div>
+              </FadeUp>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Banner */}
-      <section className="bg-sky-500 py-16 px-6 text-center text-white">
-        <h2 className="text-3xl font-bold mb-4">Ready to plan your trip?</h2>
-        <p className="text-white/90 mb-8 max-w-md mx-auto">
-          Get in touch with our travel experts today and start building your perfect itinerary.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-block bg-white text-sky-600 font-semibold px-8 py-3 rounded-lg hover:bg-sky-50 transition-colors"
-        >
-          Contact Us
-        </Link>
-      </section>
+      <FadeUp>
+        <section className="bg-sky-500 py-16 px-6 text-center text-white">
+          <h2 className="text-3xl font-bold mb-4">Ready to plan your trip?</h2>
+          <p className="text-white/90 mb-8 max-w-md mx-auto">
+            Get in touch with our travel experts today and start building your perfect itinerary.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-block bg-white text-sky-600 font-semibold px-8 py-3 rounded-lg hover:bg-sky-50 transition-colors"
+          >
+            Contact Us
+          </Link>
+        </section>
+      </FadeUp>
 
       {/* Footer */}
       <footer className="bg-gray-900 text-gray-400 py-10 px-6">

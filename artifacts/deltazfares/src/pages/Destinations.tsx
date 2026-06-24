@@ -1,5 +1,24 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { MapPin, Calendar } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+
+function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const { ref, visible } = useScrollAnimation();
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(32px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 const usaDestinations = [
   {
@@ -63,11 +82,24 @@ const canadaDestinations = [
   },
 ];
 
-function DestinationCard({ dest }: { dest: typeof usaDestinations[0] }) {
+function DestinationCard({ dest, delay = 0 }: { dest: typeof usaDestinations[0]; delay?: number }) {
+  const { ref, visible } = useScrollAnimation();
   return (
-    <div className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm">
-      <div className="relative h-52">
-        <img src={dest.image} alt={dest.name} className="w-full h-full object-cover" />
+    <div
+      ref={ref}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(32px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+      className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+    >
+      <div className="relative h-52 overflow-hidden">
+        <img
+          src={dest.image}
+          alt={dest.name}
+          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+        />
       </div>
       <div className="p-5">
         <div className="flex items-center justify-between mb-3">
@@ -101,30 +133,56 @@ function DestinationCard({ dest }: { dest: typeof usaDestinations[0] }) {
 }
 
 export default function Destinations() {
+  const [heroVisible, setHeroVisible] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setHeroVisible(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="pt-14 min-h-screen bg-stone-50">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="text-center mb-14">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Explore breathtaking destinations</h1>
-          <p className="text-gray-500 max-w-xl mx-auto">
+          <h1
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(30px)",
+              transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
+            }}
+            className="text-4xl font-bold text-gray-900 mb-4"
+          >
+            Explore breathtaking destinations
+          </h1>
+          <p
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s",
+            }}
+            className="text-gray-500 max-w-xl mx-auto"
+          >
             From iconic cities to natural wonders, discover the best of North America
           </p>
         </div>
 
         <section className="mb-14">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">United States</h2>
+          <FadeUp>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">United States</h2>
+          </FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {usaDestinations.map((dest) => (
-              <DestinationCard key={dest.name} dest={dest} />
+            {usaDestinations.map((dest, i) => (
+              <DestinationCard key={dest.name} dest={dest} delay={i * 80} />
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Canada</h2>
+          <FadeUp>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Canada</h2>
+          </FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {canadaDestinations.map((dest) => (
-              <DestinationCard key={dest.name} dest={dest} />
+            {canadaDestinations.map((dest, i) => (
+              <DestinationCard key={dest.name} dest={dest} delay={i * 80} />
             ))}
           </div>
         </section>

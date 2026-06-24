@@ -1,9 +1,57 @@
-const stats = [
-  { value: "12,847", label: "Happy travelers" },
-  { value: "47", label: "Destinations" },
-  { value: "8", label: "Years of experience" },
-  { value: "97.2%", label: "Customer satisfaction" },
-];
+import { useRef, useEffect, useState } from "react";
+import { useScrollAnimation, useCountUp } from "@/hooks/useScrollAnimation";
+
+function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const { ref, visible } = useScrollAnimation();
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(32px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function StatCounter({ value, label, delay = 0 }: { value: string; label: string; delay?: number }) {
+  const { ref, visible } = useScrollAnimation(0.3);
+
+  const isPercent = value.includes("%");
+  const isComma = value.includes(",");
+  const numericPart = parseFloat(value.replace(/[^0-9.]/g, ""));
+  const decimals = value.includes(".") ? value.split(".")[1]?.replace(/[^0-9]/g, "").length : 0;
+
+  const counted = useCountUp(numericPart, 2000, visible);
+
+  function formatValue(n: number) {
+    if (isComma) return n.toLocaleString();
+    if (decimals > 0) return n.toFixed(decimals);
+    return n.toString();
+  }
+
+  return (
+    <div
+      ref={ref}
+      className="text-center"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(24px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+    >
+      <div className="text-4xl font-bold text-sky-500 mb-2">
+        {visible ? formatValue(counted) : "0"}
+        {isPercent ? "%" : ""}
+      </div>
+      <div className="text-sm text-gray-500">{label}</div>
+    </div>
+  );
+}
 
 const whyChooseUs = [
   {
@@ -66,76 +114,104 @@ const teamMembers = [
 ];
 
 export default function About() {
+  const [heroVisible, setHeroVisible] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setHeroVisible(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="pt-14 min-h-screen bg-stone-50">
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Hero */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(30px)",
+              transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
+            }}
+            className="text-4xl font-bold text-gray-900 mb-4"
+          >
             Creating memories that last a lifetime
           </h1>
-          <p className="text-gray-500 max-w-2xl mx-auto">
+          <p
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s",
+            }}
+            className="text-gray-500 max-w-2xl mx-auto"
+          >
             Since 2021, we have been helping travelers discover the beauty and wonder of North America
           </p>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-4xl font-bold text-sky-500 mb-2">{stat.value}</div>
-              <div className="text-sm text-gray-500">{stat.label}</div>
-            </div>
-          ))}
+          <StatCounter value="12,847" label="Happy travelers" delay={0} />
+          <StatCounter value="47" label="Destinations" delay={100} />
+          <StatCounter value="8" label="Years of experience" delay={200} />
+          <StatCounter value="97.2%" label="Customer satisfaction" delay={300} />
         </div>
 
         {/* Story */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-10 mb-14">
-          <h2 className="text-2xl font-bold text-gray-900 mb-5">Our story</h2>
-          <div className="space-y-4 text-gray-600 leading-relaxed">
-            <p>
-              Deltazfares was born from a simple belief: travel should be more than just visiting places. It should be about creating connections, discovering new perspectives, and building memories that enrich your life.
-            </p>
-            <p>
-              Founded in 2021 by a team of passionate travelers, we started with a mission to make premium travel experiences accessible and personalized. What began as a small operation has grown into a trusted name in North American travel, serving thousands of happy travelers each year.
-            </p>
-            <p>
-              Today, we continue to uphold our founding values: expert knowledge, personalized service, and a genuine commitment to making every journey extraordinary. Whether you are seeking adventure in the Grand Canyon, luxury in New York, or family fun at Niagara Falls, we are here to turn your travel dreams into reality.
-            </p>
+        <FadeUp>
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-10 mb-14">
+            <h2 className="text-2xl font-bold text-gray-900 mb-5">Our story</h2>
+            <div className="space-y-4 text-gray-600 leading-relaxed">
+              <p>
+                Deltazfares was born from a simple belief: travel should be more than just visiting places. It should be about creating connections, discovering new perspectives, and building memories that enrich your life.
+              </p>
+              <p>
+                Founded in 2021 by a team of passionate travelers, we started with a mission to make premium travel experiences accessible and personalized. What began as a small operation has grown into a trusted name in North American travel, serving thousands of happy travelers each year.
+              </p>
+              <p>
+                Today, we continue to uphold our founding values: expert knowledge, personalized service, and a genuine commitment to making every journey extraordinary. Whether you are seeking adventure in the Grand Canyon, luxury in New York, or family fun at Niagara Falls, we are here to turn your travel dreams into reality.
+              </p>
+            </div>
           </div>
-        </div>
+        </FadeUp>
 
         {/* Why Choose Us */}
         <div className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Why choose Deltazfares</h2>
+          <FadeUp>
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Why choose Deltazfares</h2>
+          </FadeUp>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {whyChooseUs.map((item) => (
-              <div key={item.title} className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 flex gap-4">
-                <div className="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-500 flex-shrink-0">
-                  {item.icon}
+            {whyChooseUs.map((item, i) => (
+              <FadeUp key={item.title} delay={i * 100}>
+                <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 flex gap-4 h-full">
+                  <div className="w-12 h-12 bg-sky-100 rounded-xl flex items-center justify-center text-sky-500 flex-shrink-0">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">{item.title}</h3>
+                    <p className="text-sm text-gray-500">{item.description}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">{item.title}</h3>
-                  <p className="text-sm text-gray-500">{item.description}</p>
-                </div>
-              </div>
+              </FadeUp>
             ))}
           </div>
         </div>
 
         {/* Team */}
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Meet our team</h2>
+          <FadeUp>
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Meet our team</h2>
+          </FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {teamMembers.map((member) => (
-              <div key={member.name} className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-                <img src={member.image} alt={member.name} className="w-full h-48 object-cover object-top" />
-                <div className="p-5">
-                  <h3 className="font-semibold text-gray-900">{member.name}</h3>
-                  <p className="text-sm text-sky-500 mb-3">{member.role}</p>
-                  <p className="text-sm text-gray-500">{member.bio}</p>
+            {teamMembers.map((member, i) => (
+              <FadeUp key={member.name} delay={i * 120}>
+                <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                  <img src={member.image} alt={member.name} className="w-full h-48 object-cover object-top" />
+                  <div className="p-5">
+                    <h3 className="font-semibold text-gray-900">{member.name}</h3>
+                    <p className="text-sm text-sky-500 mb-3">{member.role}</p>
+                    <p className="text-sm text-gray-500">{member.bio}</p>
+                  </div>
                 </div>
-              </div>
+              </FadeUp>
             ))}
           </div>
         </div>

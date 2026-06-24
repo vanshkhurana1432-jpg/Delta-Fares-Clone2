@@ -1,5 +1,24 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { MapPin, Clock, DollarSign } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+
+function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const { ref, visible } = useScrollAnimation();
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(32px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 type PackageType = "Adventure" | "Luxury" | "Family" | "Cultural";
 
@@ -106,10 +125,20 @@ const typeColors: Record<PackageType, { bg: string; text: string }> = {
   Cultural: { bg: "bg-blue-100", text: "text-blue-600" },
 };
 
-function PackageCard({ pkg }: { pkg: typeof packages[0] }) {
+function PackageCard({ pkg, delay = 0 }: { pkg: typeof packages[0]; delay?: number }) {
+  const { ref, visible } = useScrollAnimation();
   const colors = typeColors[pkg.type];
+
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+    <div
+      ref={ref}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(32px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
+      className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 hover:shadow-md transition-shadow"
+    >
       <div className="flex items-start justify-between mb-3">
         <div>
           <h3 className="font-bold text-gray-900 text-lg">{pkg.name}</h3>
@@ -157,19 +186,41 @@ function PackageCard({ pkg }: { pkg: typeof packages[0] }) {
 }
 
 export default function Packages() {
+  const [heroVisible, setHeroVisible] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setHeroVisible(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="pt-14 min-h-screen bg-stone-50">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="text-center mb-14">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Curated travel packages</h1>
-          <p className="text-gray-500 max-w-xl mx-auto">
+          <h1
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(30px)",
+              transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
+            }}
+            className="text-4xl font-bold text-gray-900 mb-4"
+          >
+            Curated travel packages
+          </h1>
+          <p
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.7s ease 0.3s, transform 0.7s ease 0.3s",
+            }}
+            className="text-gray-500 max-w-xl mx-auto"
+          >
             Expertly designed itineraries for adventure, luxury, family fun, and cultural exploration
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {packages.map((pkg) => (
-            <PackageCard key={pkg.name} pkg={pkg} />
+          {packages.map((pkg, i) => (
+            <PackageCard key={pkg.name} pkg={pkg} delay={(i % 3) * 100} />
           ))}
         </div>
       </div>
