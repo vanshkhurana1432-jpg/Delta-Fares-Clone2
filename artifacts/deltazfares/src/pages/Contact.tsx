@@ -40,7 +40,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen flex flex-col pt-16">
-      <section className="py-20 bg-gradient-to-b from-gray-100 to-white flex-1">
+      <section className="py-20 flex-1" style={{ background: "linear-gradient(to bottom, hsl(40,30%,95%), hsl(0,0%,100%))" }}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Hero */}
           <div className="text-center mb-12">
@@ -218,7 +218,7 @@ export default function Contact() {
               </div>
 
               {/* Quick response guarantee */}
-              <div className="bg-gray-100 rounded-2xl p-8">
+              <div className="rounded-2xl p-8" style={{ background: "hsl(40,30%,92%)" }}>
                 <h3 className="text-xl font-semibold mb-4">Quick response guarantee</h3>
                 <p className="text-gray-500 leading-relaxed">
                   We typically respond to all inquiries within 24 hours during business days. For urgent travel needs, please call us directly.
